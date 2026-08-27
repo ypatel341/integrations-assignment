@@ -54,8 +54,6 @@ class PatientDetailSerializer(serializers.ModelSerializer):
         for allergy in obj.allergies.all():
             data = allergy.allergy_data
             criticality = data.get("criticality")
-            if not criticality:
-                continue
             allergy_list.append(
                 {
                     "id": allergy.id,

@@ -10,12 +10,20 @@ from .serializers import (
 
 class PatientListView(generics.ListAPIView):
     serializer_class = PatientListSerializer
-    queryset = Patient.objects.all()
+
+    def get_queryset(self):
+        return Patient.objects.filter(
+            team__slug=self.kwargs["slug"]
+        )
 
 
 class PatientDetailView(generics.RetrieveAPIView):
     serializer_class = PatientDetailSerializer
-    queryset = Patient.objects.all()
+
+    def get_queryset(self):
+        return Patient.objects.filter(
+            team__slug=self.kwargs["slug"]
+        )
 
 
 class LabResultListView(generics.ListAPIView):
@@ -23,5 +31,6 @@ class LabResultListView(generics.ListAPIView):
 
     def get_queryset(self):
         return LabResult.objects.filter(
-            patient_id=self.kwargs["patient_pk"]
+            patient_id=self.kwargs["patient_pk"],
+            patient__team__slug=self.kwargs["slug"],
         ).order_by("-effective_date")
