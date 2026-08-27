@@ -143,3 +143,5 @@ We care about your reasoning, not just your conclusions.
 3. Note any setup steps or assumptions in this README
 
 We'll follow up with a live session to discuss your approach.
+
+See README-YOGI.md for notes.
